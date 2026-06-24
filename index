@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Peluang Kedua</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin: 0;
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 32px;
+      opacity: 0.65;
+      animation: float 8s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    .flower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .flower:nth-child(2) { top: 20%; left: 80%; animation-delay: 1s; }
+    .flower:nth-child(3) { top: 70%; left: 15%; animation-delay: 2s; }
+    .flower:nth-child(4) { top: 75%; left: 75%; animation-delay: 3s; }
+    .flower:nth-child(5) { top: 45%; left: 5%; animation-delay: 4s; }
+    .flower:nth-child(6) { top: 50%; left: 90%; animation-delay: 5s; }
+    .flower:nth-child(7) { top: 5%; left: 45%; animation-delay: 6s; }
+    .flower:nth-child(8) { top: 90%; left: 50%; animation-delay: 7s; }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(15deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 380px;
+      max-width: 85%;
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 25px;
+    }
+
+    p {
+      font-size: 17px;
+      color: #555;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 17px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 12px;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background: #999;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flower">🌸</div>
+  <div class="flower">🌷</div>
+  <div class="flower">🌹</div>
+  <div class="flower">🌺</div>
+  <div class="flower">🌼</div>
+  <div class="flower">🌻</div>
+  <div class="flower">💐</div>
+  <div class="flower">🌸</div>
+
+  <div class="box">
+    <h1 id="question">Assalammualaikum Najwa...</h1>
+    <p id="message">Saya ada sesuatu nak cakap dengan awak ❤️</p>
+
+    <button id="yesBtn" onclick="nextQuestion()">Teruskan</button>
+    <button id="noBtn" onmouseover="runAway()" onclick="runAway()" ontouchstart="runAway()">Tidak</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Assalammualaikum Najwa...",
+        message: "Saya ada sesuatu nak cakap dengan awak ❤️"
+      },
+      {
+        question: "Awak tahu tak?",
+        message: "Sepanjang perkenalan kita, saya sebenarnya ikhlas berkawan dengan awak."
+      },
+      {
+        question: "Saya minta maaf...",
+        message: "Maaf, saya lambat untuk tangkap memahami ."
+      },
+      {
+        question: "Sejujurnya...",
+        message: "Saya tidak tahu macam mana nak approach awak dengan cara yang betul.\n\nSebab itu saya ambil keputusan untuk minta serius dengan awak hari itu."
+      },
+      {
+        question: "Sudikah awak...",
+        message: "Sudi kah awak berikan saya peluang kedua untuk berkawan dengan awak semula? 🥺"
+      }
+    ];
+
+    let currentQuestion = 0;
+
+    function nextQuestion() {
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        document.getElementById("question").innerText = questions[currentQuestion].question;
+        document.getElementById("message").innerText = questions[currentQuestion].message;
+
+        if (currentQuestion === questions.length - 1) {
+          document.getElementById("yesBtn").innerText = "Ya, saya sudi ❤️";
+        }
+      } else {
+        sayYes();
+      }
+    }
+
+    function runAway() {
+      const noBtn = document.getElementById("noBtn");
+
+      noBtn.style.position = "absolute";
+
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="text-align:center; font-family:Arial; margin-top:150px; padding:20px;">
+          <h1 style="color:#ff4d88;">Terima kasih sebab beri saya peluang kedua ❤️</h1>
+          <p style="font-size:18px; color:#555;">Saya janji saya akan hargai peluang ini dan berkawan dengan awak dengan lebih baik.</p>
+          <div style="font-size:45px;">🌸🌹🌷💐🌺</div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
